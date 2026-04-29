@@ -1,0 +1,710 @@
+:root {
+  --bg: #f4efe7;
+  --paper: #fbf8f2;
+  --ink: #16293a;
+  --muted: #5f6f7f;
+  --line: #d8d0c5;
+  --teal: #0f6b78;
+  --cyan: #3d96a6;
+  --gold: #c5882f;
+  --coral: #cc6f58;
+  --sage: #dbe8df;
+  --rose: #f4dfdb;
+  --shadow: 0 20px 45px rgba(26, 37, 48, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(197, 136, 47, 0.08), transparent 20%),
+    radial-gradient(circle at 85% 8%, rgba(61, 150, 166, 0.12), transparent 24%),
+    linear-gradient(180deg, #f7f2eb 0%, #f3efe8 100%);
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(22, 41, 58, 0.08);
+}
+
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(15, 107, 120, 0.12), transparent 55%),
+    linear-gradient(320deg, rgba(204, 111, 88, 0.08), transparent 45%);
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  width: min(1100px, calc(100vw - 48px));
+  margin: 0 auto;
+  padding: 88px 0 72px;
+}
+
+.eyebrow,
+.section-label,
+.step__kicker,
+.quiz-card__meta {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.hero h1 {
+  max-width: 900px;
+  font-size: clamp(2.8rem, 6vw, 5.7rem);
+  line-height: 0.97;
+  margin-bottom: 24px;
+  letter-spacing: -0.04em;
+}
+
+.hero__dek {
+  max-width: 760px;
+  font-size: 1.18rem;
+  color: #355063;
+}
+
+.hero__meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.source-inline {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.source-inline em {
+  font-style: italic;
+}
+
+.source-inline--tight {
+  margin-top: 18px;
+}
+
+.section {
+  width: min(1100px, calc(100vw - 40px));
+  margin: 0 auto;
+  padding: 88px 0;
+}
+
+.section__lead {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+
+.section__lead h2 {
+  font-size: clamp(2rem, 3vw, 3.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.case-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card,
+.viz-panel,
+.step,
+.drug-card,
+.mini-card,
+.quiz-card,
+.priority-board,
+.section--references {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(22, 41, 58, 0.08);
+  box-shadow: var(--shadow);
+}
+
+.metric-card {
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.metric-card__label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  margin: 10px 0 8px;
+}
+
+.metric-card__unit {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.metric-card--alert {
+  background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(244,223,219,0.92));
+}
+
+.scrolly {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.15fr) minmax(320px, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.scrolly__sticky {
+  position: sticky;
+  top: 24px;
+}
+
+.viz-panel {
+  border-radius: 28px;
+  padding: 28px;
+  min-height: 74vh;
+  background:
+    radial-gradient(circle at top right, rgba(61, 150, 166, 0.12), transparent 26%),
+    linear-gradient(180deg, rgba(255,255,255,0.85), rgba(248,244,237,0.92));
+}
+
+.viz-panel h3 {
+  font-size: 2rem;
+  line-height: 1.05;
+  margin-bottom: 14px;
+}
+
+.viz-panel p {
+  color: #355063;
+}
+
+.hemo-diagram {
+  margin: 36px 0 28px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.hemo-diagram__node {
+  min-width: 170px;
+  padding: 18px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 41, 58, 0.1);
+  text-align: center;
+  background: rgba(255,255,255,0.78);
+  font-weight: 800;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.hemo-diagram__node--main {
+  min-width: 180px;
+  background: linear-gradient(135deg, #134f67, #1a7886);
+  color: white;
+}
+
+.hemo-diagram__row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.hemo-diagram__operator {
+  font-size: 1.8rem;
+  color: var(--muted);
+}
+
+.hemo-diagram__connector {
+  width: 2px;
+  height: 42px;
+  background: linear-gradient(180deg, rgba(15, 107, 120, 0.2), rgba(15, 107, 120, 0.75));
+}
+
+.hemo-diagram__node.is-hot {
+  transform: translateY(-2px) scale(1.03);
+  border-color: rgba(15, 107, 120, 0.42);
+  background: rgba(221, 241, 244, 0.96);
+}
+
+.viz-note {
+  padding: 18px 20px;
+  border-left: 4px solid var(--coral);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.68);
+  color: #42596b;
+}
+
+.hemo-meter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+}
+
+.hemo-meter__card {
+  border-radius: 18px;
+  padding: 16px;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(22, 41, 58, 0.08);
+}
+
+.hemo-meter__label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.hemo-meter__value {
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #134f67;
+}
+
+.hemo-meter__track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(22, 41, 58, 0.08);
+  overflow: hidden;
+}
+
+.hemo-meter__fill {
+  height: 100%;
+  width: 48%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #80b9c3, #1e8695);
+  transition: width 220ms ease, background 220ms ease;
+}
+
+.scrolly__steps {
+  display: grid;
+  gap: 16px;
+}
+
+.step {
+  border-radius: 22px;
+  padding: 22px;
+  opacity: 0.56;
+  transform: translateY(10px);
+  transition: opacity 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.step.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: rgba(15, 107, 120, 0.3);
+}
+
+.step h4 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.section--interactive,
+.section--evidence,
+.section--decision,
+.section--quiz,
+.section--references {
+  border-top: 1px solid rgba(22, 41, 58, 0.08);
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.evidence-card {
+  padding: 24px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.78);
+  border: 1px solid rgba(22, 41, 58, 0.08);
+  box-shadow: var(--shadow);
+}
+
+.evidence-card h3 {
+  font-size: 1.2rem;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.toggle-group {
+  display: inline-flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  background: rgba(255,255,255,0.66);
+  padding: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 41, 58, 0.08);
+}
+
+.toggle-group__btn,
+.quiz-card__button,
+.priority-chip {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.toggle-group__btn {
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 12px 18px;
+  font-weight: 800;
+}
+
+.toggle-group__btn.is-selected {
+  background: linear-gradient(135deg, #0f6b78, #1e8798);
+  color: white;
+}
+
+.drug-compare {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.1fr) minmax(300px, 0.9fr);
+  gap: 20px;
+}
+
+.drug-card,
+.mini-card,
+.quiz-card,
+.priority-board {
+  border-radius: 24px;
+}
+
+.drug-card {
+  padding: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(61,150,166,0.12), transparent 24%),
+    rgba(255,255,255,0.78);
+}
+
+.drug-card__label {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.drug-card h3 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.drug-bars {
+  margin-top: 26px;
+  display: grid;
+  gap: 16px;
+}
+
+.drug-bar span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.drug-bar__track {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(22,41,58,0.08);
+  overflow: hidden;
+}
+
+.drug-bar__fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--coral));
+  transition: width 220ms ease;
+}
+
+.compare-snapshot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.snapshot-pill {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.82);
+  border: 1px solid rgba(22, 41, 58, 0.08);
+  color: #305364;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.drug-notes {
+  display: grid;
+  gap: 16px;
+}
+
+.mini-card {
+  padding: 22px;
+}
+
+.mini-card h4 {
+  margin-bottom: 8px;
+  font-size: 1.04rem;
+}
+
+.mini-card--visual {
+  background:
+    radial-gradient(circle at top right, rgba(197, 136, 47, 0.12), transparent 24%),
+    rgba(255,255,255,0.82);
+}
+
+.dial-wrap {
+  margin-top: 14px;
+}
+
+.dial {
+  position: relative;
+  width: 210px;
+  height: 116px;
+  margin: 0 auto 10px;
+  overflow: hidden;
+}
+
+.dial__ring {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -94px;
+  width: 210px;
+  height: 210px;
+  margin: auto;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 180deg, #d56c58 0deg 60deg, #d89b2b 60deg 120deg, #7db6bf 120deg 180deg);
+}
+
+.dial__ring::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.94);
+}
+
+.dial__needle {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 4px;
+  height: 88px;
+  background: #183446;
+  border-radius: 999px;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(-52deg);
+  transition: transform 220ms ease;
+  z-index: 2;
+}
+
+.dial__center {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #183446;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.dial-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.priority-board {
+  padding: 26px;
+}
+
+.priority-board__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.priority-chip {
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid rgba(22,41,58,0.1);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.priority-chip:hover {
+  transform: translateY(-1px);
+}
+
+.priority-chip.is-correct {
+  background: #e4f0e8;
+  border-color: rgba(35, 109, 76, 0.3);
+}
+
+.priority-chip.is-later {
+  background: #f7e7e3;
+  border-color: rgba(204, 111, 88, 0.34);
+}
+
+.priority-board__result {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.78);
+  color: #40596a;
+}
+
+.quiz-list {
+  display: grid;
+  gap: 18px;
+}
+
+.quiz-card {
+  padding: 26px;
+}
+
+.quiz-card h3 {
+  font-size: 1.28rem;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.quiz-card ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.quiz-card__button {
+  background: linear-gradient(135deg, #134f67, #1d7e8e);
+  color: white;
+  border-radius: 999px;
+  padding: 11px 16px;
+  font-weight: 800;
+}
+
+.quiz-card__answer {
+  margin-top: 14px;
+  color: #2f5566;
+  font-weight: 700;
+}
+
+.section--references {
+  border-radius: 28px;
+  padding-left: 28px;
+  padding-right: 28px;
+  background: rgba(255,255,255,0.58);
+}
+
+.reference-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.reference-list li {
+  margin-bottom: 16px;
+  color: #345263;
+}
+
+.footer {
+  width: min(1100px, calc(100vw - 40px));
+  margin: 0 auto;
+  padding: 32px 0 56px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 980px) {
+  .case-strip,
+  .evidence-grid,
+  .drug-compare,
+  .scrolly {
+    grid-template-columns: 1fr;
+  }
+
+  .scrolly__sticky {
+    position: static;
+  }
+
+  .viz-panel {
+    min-height: auto;
+  }
+
+  .case-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hemo-meter {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__content,
+  .section,
+  .footer {
+    width: min(100vw - 28px, 1100px);
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__content {
+    padding: 72px 0 54px;
+  }
+
+  .hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .case-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .hemo-diagram__row {
+    grid-template-columns: 1fr;
+  }
+
+  .hemo-diagram__operator {
+    display: none;
+  }
+}

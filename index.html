@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>了解麻醉術中低血壓的處理與靜脈麻醉藥物藥理機轉</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__grain"></div>
+      <div class="hero__content">
+        <p class="eyebrow">114-2 小組討論 Week 10</p>
+        <h1>了解麻醉術中低血壓的處理與靜脈麻醉藥物藥理機轉</h1>
+        <p class="hero__dek">
+          從一位全膝關節置換病人在麻醉誘導後突然惡化的情境出發，整理術中低血壓的評估與處置，
+          並比較 Propofol 與 Ketamine 的藥理特性、血流動力學差異與臨床選擇。
+        </p>
+        <div class="hero__meta">
+          <span>講者：醫學四 潘宥豪</span>
+          <span>日期：2026-04-30</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--intro">
+        <div class="section__lead">
+          <p class="section-label">病例情境</p>
+          <h2>這不是單純的掉血壓</h2>
+          <p>
+            67 歲男性，預計接受右側全人工膝關節置換。麻醉誘導使用 fentanyl、propofol
+            與 rocuronium，插管後立刻出現心搏過緩、EtCO2 下降、血壓掉到 60/32
+            mmHg，SpO2 也從 100% 掉到 62%。
+          </p>
+          <div class="source-inline">
+            內容依據：<em>單元九：麻醉學</em> 題目講義
+          </div>
+        </div>
+
+        <div class="case-strip">
+          <article class="metric-card">
+            <span class="metric-card__label">術前血壓</span>
+            <strong>156 / 97</strong>
+            <span class="metric-card__unit">mmHg</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__label">插管後血壓</span>
+            <strong>60 / 32</strong>
+            <span class="metric-card__unit">mmHg</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__label">心跳</span>
+            <strong>40+</strong>
+            <span class="metric-card__unit">beats / min</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-card__label">EtCO2</span>
+            <strong>20</strong>
+            <span class="metric-card__unit">mmHg</span>
+          </article>
+          <article class="metric-card metric-card--alert">
+            <span class="metric-card__label">SpO2</span>
+            <strong>62%</strong>
+            <span class="metric-card__unit">插管後快速下降</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--scrolly">
+        <div class="scrolly">
+          <div class="scrolly__sticky">
+            <div class="viz-panel">
+              <p class="section-label">問題一</p>
+              <h3 id="viz-title">先用血流動力學拆題</h3>
+              <p id="viz-copy">
+                術中低血壓不能只看數字，而要回到心輸出量與全身血管阻力去拆。
+              </p>
+
+              <div class="hemo-diagram" id="hemo-diagram">
+                <div class="hemo-diagram__node hemo-diagram__node--main">
+                  血壓
+                </div>
+                <div class="hemo-diagram__connector"></div>
+                <div class="hemo-diagram__row">
+                  <div class="hemo-diagram__node" data-node="co">心輸出量</div>
+                  <div class="hemo-diagram__operator">×</div>
+                  <div class="hemo-diagram__node" data-node="svr">全身血管阻力</div>
+                </div>
+              </div>
+
+              <div class="hemo-meter">
+                <div class="hemo-meter__card">
+                  <span class="hemo-meter__label">心輸出量訊號</span>
+                  <div class="hemo-meter__value" id="meter-co">中性</div>
+                  <div class="hemo-meter__track">
+                    <div class="hemo-meter__fill" id="meter-fill-co"></div>
+                  </div>
+                </div>
+                <div class="hemo-meter__card">
+                  <span class="hemo-meter__label">血管阻力訊號</span>
+                  <div class="hemo-meter__value" id="meter-svr">中性</div>
+                  <div class="hemo-meter__track">
+                    <div class="hemo-meter__fill" id="meter-fill-svr"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="viz-note" id="viz-note">
+                這一題如果同時出現 SpO2 與 EtCO2 下降，就不能只想成單純麻醉太深。
+              </div>
+
+              <div class="source-inline source-inline--tight">
+                參考：<em>Perioperative Blood Pressure Management</em>；
+                <em>POQI international consensus statement on perioperative arterial pressure management</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="scrolly__steps">
+            <article class="step is-active" data-state="overview">
+              <p class="step__kicker">Step 1</p>
+              <h4>先問：是哪一種低血壓？</h4>
+              <p>
+                參考資料將術中低血壓拆成四大方向：血管擴張、低血容量、心搏過緩、
+                心輸出量下降。這是整題最基本的架構。
+              </p>
+            </article>
+
+            <article class="step" data-state="vasodilation">
+              <p class="step__kicker">Step 2</p>
+              <h4>血管擴張型</h4>
+              <p>
+                Propofol 是這一類最典型的原因。它會造成動靜脈擴張、回心血量下降，
+                並可能伴隨心肌抑制，因此誘導後很容易看到血壓下降。
+              </p>
+            </article>
+
+            <article class="step" data-state="hypovolemia">
+              <p class="step__kicker">Step 3</p>
+              <h4>低血容量型</h4>
+              <p>
+                禁食、脫水、麻醉前本來就偏乾、甚至過敏反應造成微血管滲漏，
+                都會讓有效循環血量下降。這時候病人不一定大量出血，也可能撐不住。
+              </p>
+            </article>
+
+            <article class="step" data-state="bradycardia">
+              <p class="step__kicker">Step 4</p>
+              <h4>心搏過緩型</h4>
+              <p>
+                題目裡最醒目的線索之一就是心跳從 80 幾掉到 40 幾。
+                只要心跳減半，心輸出量就可能大幅下降，這本身就足以讓血壓崩掉。
+              </p>
+            </article>
+
+            <article class="step" data-state="lowco">
+              <p class="step__kicker">Step 5</p>
+              <h4>心輸出量下降型</h4>
+              <p>
+                EtCO2 掉到 20 mmHg，除了通氣問題外，也可能反映肺血流下降。
+                換句話說，不能排除心輸出量已經明顯變差。
+              </p>
+            </article>
+
+            <article class="step" data-state="anaphylaxis">
+              <p class="step__kicker">Step 6</p>
+              <h4>本題要優先想到兩件事</h4>
+              <p>
+                第一是通氣失敗或嚴重支氣管痙攣；第二是圍術期過敏性休克。
+                題目特別寫到「抗生素尚未施打」，就是要提醒我們回頭看已經給過的
+                rocuronium。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--interactive">
+        <div class="section__lead">
+          <p class="section-label">互動比較</p>
+          <h2>Propofol 和 Ketamine，到底差在哪裡？</h2>
+          <p>
+            這兩個藥的重點不只是在受體不同，更重要的是它們對血壓與循環的影響幾乎相反。
+            點下面的切換按鈕，可以直接比較。
+          </p>
+        </div>
+
+        <div class="toggle-group" role="tablist" aria-label="藥物比較">
+          <button class="toggle-group__btn is-selected" data-drug="propofol" role="tab" aria-selected="true">
+            Propofol
+          </button>
+          <button class="toggle-group__btn" data-drug="ketamine" role="tab" aria-selected="false">
+            Ketamine
+          </button>
+        </div>
+
+        <div class="drug-compare">
+          <article class="drug-card drug-card--primary" id="drug-card">
+            <p class="drug-card__label" id="drug-label">常見誘導藥</p>
+            <h3 id="drug-name">Propofol</h3>
+            <p class="drug-card__summary" id="drug-summary">
+              臨床最常用的靜脈誘導藥之一，優點是起效快、恢復快、止吐、深度好控制。
+            </p>
+
+            <div class="drug-bars">
+              <div class="drug-bar">
+                <span>血壓下降風險</span>
+                <div class="drug-bar__track"><div id="bar-bp" class="drug-bar__fill"></div></div>
+              </div>
+              <div class="drug-bar">
+                <span>交感刺激</span>
+                <div class="drug-bar__track"><div id="bar-symp" class="drug-bar__fill"></div></div>
+              </div>
+              <div class="drug-bar">
+                <span>止痛效果</span>
+                <div class="drug-bar__track"><div id="bar-analgesia" class="drug-bar__fill"></div></div>
+              </div>
+            </div>
+
+            <div class="compare-snapshot">
+              <div class="snapshot-pill" id="snapshot-pressure">血壓趨勢：下降</div>
+              <div class="snapshot-pill" id="snapshot-airway">氣道影響：中性</div>
+              <div class="snapshot-pill" id="snapshot-recovery">恢復速度：快</div>
+            </div>
+          </article>
+
+          <aside class="drug-notes">
+            <div class="mini-card">
+              <h4>對血流動力學的影響</h4>
+              <p id="drug-hemo">
+                以血管擴張與心血管抑制為主，常見血壓下降。
+              </p>
+            </div>
+            <div class="mini-card">
+              <h4>臨床上何時要小心</h4>
+              <p id="drug-caution">
+                高齡、脫水、原本就低血壓，或合併 opioid 與正壓通氣時更容易掉壓。
+              </p>
+            </div>
+            <div class="mini-card">
+              <h4>臨床上為什麼還是常用</h4>
+              <p id="drug-why">
+                因為它的起效、恢復、止吐與可滴定性都很好，整體使用經驗也非常成熟。
+              </p>
+            </div>
+            <div class="mini-card mini-card--visual">
+              <h4>臨床直觀比較</h4>
+              <div class="dial-wrap">
+                <div class="dial">
+                  <div class="dial__ring"></div>
+                  <div class="dial__needle" id="dial-needle"></div>
+                  <div class="dial__center"></div>
+                </div>
+                <div class="dial-legend">
+                  <span>較容易降壓</span>
+                  <span>較能維持血壓</span>
+                </div>
+              </div>
+            </div>
+            <div class="source-inline source-inline--tight">
+              參考：<em>藥理學共同筆記：第八冊</em>；
+              DailyMed 藥品標示
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section--evidence">
+        <div class="section__lead">
+          <p class="section-label">參考資料重點</p>
+          <h2>把 wk10 參考資料直接放回臨床脈絡</h2>
+          <p>
+            如果把這次小討的四份參考資料濃縮成幾個最重要的訊息，大致可以整理成下面三點。
+          </p>
+        </div>
+
+        <div class="evidence-grid">
+          <article class="evidence-card">
+            <h3>血壓管理不是只看數字</h3>
+            <p>
+              <em>Perioperative Blood Pressure Management</em> 與 POQI 共識都強調，
+              術中低血壓要回到心輸出量與全身血管阻力的機轉去看，且高風險病人的
+              MAP 盡量不要低於 60 mmHg。
+            </p>
+          </article>
+          <article class="evidence-card">
+            <h3>圍術期過敏反應常先表現在心肺</h3>
+            <p>
+              <em>Perioperative Anaphylaxis</em> 指出，已插管且在麻醉中的病人，
+              不一定先出現皮膚表現，反而常先出現低血壓、支氣管痙攣、EtCO2 下降、
+              氧合惡化，甚至心血管崩潰。
+            </p>
+          </article>
+          <article class="evidence-card">
+            <h3>Propofol 與 Ketamine 的差異是整題核心</h3>
+            <p>
+              <em>藥理學共同筆記：第八冊</em> 明確整理出 propofol 的呼吸與心血管抑制，
+              以及 ketamine 的交感刺激、止痛與惡夢副作用，這也是題目二最重要的比較基礎。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--decision">
+        <div class="section__lead">
+          <p class="section-label">臨床判斷</p>
+          <h2>如果是你在麻醉台邊，會先做什麼？</h2>
+          <p>
+            下面這個互動不是在考唯一正解，而是幫助整理思路：
+            面對插管後突然低血壓、低氧、EtCO2 下降的病人，哪些事要先做，哪些是後續確認？
+          </p>
+        </div>
+
+        <div class="priority-board">
+          <div class="priority-board__choices">
+            <button class="priority-chip" data-priority="correct">給 100% 氧氣並確認通氣</button>
+            <button class="priority-chip" data-priority="correct">檢查氣管內管位置與雙側呼吸音</button>
+            <button class="priority-chip" data-priority="correct">同步處理血壓與心搏過緩</button>
+            <button class="priority-chip" data-priority="correct">懷疑過敏性休克時準備 epinephrine</button>
+            <button class="priority-chip" data-priority="later">等皮膚紅疹出現再考慮過敏反應</button>
+            <button class="priority-chip" data-priority="later">只補一支 ephedrine 後繼續觀察</button>
+          </div>
+
+          <div class="priority-board__result" id="priority-result">
+            點選上面的選項，看看哪些是這一題應該優先做的事情。
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--quiz">
+        <div class="section__lead">
+          <p class="section-label">國考題練習</p>
+          <h2>把報告內容轉成答題能力</h2>
+          <p>
+            這裡挑了幾題和今天主題最相關的國考題。可以先自己作答，再按下顯示答案。
+          </p>
+        </div>
+
+        <div class="quiz-list">
+          <article class="quiz-card">
+            <p class="quiz-card__meta">103 醫學二 第一次 第 73 題</p>
+            <h3>下列那一種全身麻醉劑（general anesthetics）最容易造成心輸出量及血壓下降？</h3>
+            <ul>
+              <li>Ketamine</li>
+              <li>Halothane</li>
+              <li>Nitrous oxide</li>
+              <li>Isoflurane</li>
+            </ul>
+            <button class="quiz-card__button" data-answer="Halothane 的心肌抑制較明顯，因此是經典答案。">
+              顯示答案
+            </button>
+            <p class="quiz-card__answer"></p>
+          </article>
+
+          <article class="quiz-card">
+            <p class="quiz-card__meta">100 醫學二 第一次 第 62 題</p>
+            <h3>下列全身麻醉劑中，何者的化學結構類似 phencyclidine（PCP），容易引起惡夢及類神經異常現象？</h3>
+            <ul>
+              <li>Propofol</li>
+              <li>Fentanyl</li>
+              <li>Etomidate</li>
+              <li>Ketamine</li>
+            </ul>
+            <button class="quiz-card__button" data-answer="答案是 Ketamine。這也是它雖然能撐血壓，卻不一定適合每位病人的原因之一。">
+              顯示答案
+            </button>
+            <p class="quiz-card__answer"></p>
+          </article>
+
+          <article class="quiz-card">
+            <p class="quiz-card__meta">100 醫學二 第一次 第 63 題</p>
+            <h3>下列那一種全身性麻醉劑會抑制呼吸中樞及降低對二氧化碳的敏感性？</h3>
+            <ul>
+              <li>Thiopental</li>
+              <li>Halothane</li>
+              <li>Ketamine</li>
+              <li>Nitrous oxide</li>
+            </ul>
+            <button class="quiz-card__button" data-answer="答案是 Halothane。吸入性麻醉藥對呼吸中樞的抑制與對 CO2 反應性的下降，是經典藥理考點。">
+              顯示答案
+            </button>
+            <p class="quiz-card__answer"></p>
+          </article>
+
+          <article class="quiz-card">
+            <p class="quiz-card__meta">104 第二次 醫學六 第 6 題</p>
+            <h3>下列有關全身麻醉的敘述，何者錯誤？</h3>
+            <ul>
+              <li>惡性高溫是一種對麻醉過敏的反應，主要是因為鈣離子大量釋放到血液中造成</li>
+              <li>全身麻醉中發生過敏性休克的機轉與 IgE 有關</li>
+              <li>全身麻醉時會發生低體溫與高體溫</li>
+              <li>全身麻醉時的低血壓要同時考慮心輸出量與血管阻力</li>
+            </ul>
+            <button class="quiz-card__button" data-answer="這個敘述錯誤。惡性高溫不是過敏反應，而是與骨骼肌內鈣離子調控異常有關。">
+              顯示答案
+            </button>
+            <p class="quiz-card__answer"></p>
+          </article>
+        </div>
+        <div class="source-inline">
+          題幹依據本機國考題整理；解析依據：<em>藥理學共同筆記：第八冊</em>、
+          <em>單元九：麻醉學</em> 與本次小討參考文獻
+        </div>
+      </section>
+
+      <section class="section section--references">
+        <div class="section__lead">
+          <p class="section-label">參考資料</p>
+          <h2>本頁內容的主要依據</h2>
+        </div>
+
+        <ol class="reference-list">
+          <li>
+            Tacquard, C., Iba, T., &amp; Levy, J. H. (2023). Perioperative anaphylaxis.
+            <em>Anesthesiology, 138</em>(1), 100-110.
+          </li>
+          <li>
+            Saugel, B., Fletcher, N., Gan, T. J., Grocott, M. P. W., Myles, P. S., &amp;
+            Sessler, D. I. (2024). PeriOperative Quality Initiative (POQI) international
+            consensus statement on perioperative arterial pressure management.
+            <em>British Journal of Anaesthesia, 133</em>(2), 264-276.
+          </li>
+          <li>
+            Saugel, B., &amp; Sessler, D. I. (2021). Perioperative blood pressure management.
+            <em>Anesthesiology, 134</em>(2), 250-261.
+          </li>
+          <li>
+            賴芝潤，楊紹佑（2026）。<em>單元九：麻醉學</em>［PDF 課程講義］。
+          </li>
+          <li>
+            林博征、袁韻棋、黃研綸、毛遠謀、羅尹宏、李鎮宇、張昱萱、羅鈺翔、
+            吳培樑（編）（n.d.）。<em>藥理學共同筆記：第八冊</em>［PDF 共筆講義］。
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        互動網頁版內容依據原簡報重製，主題為術中低血壓與麻醉誘導藥的血流動力學差異。
+      </p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
